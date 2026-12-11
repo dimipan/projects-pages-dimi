@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The resolver: an external monitor that learns to measure task information acquisition from completed episodes whose answers become known in hindsight.">
+  <title>Monitoring Task Information Acquisition from Hindsight Outcomes</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/viz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/page.js"></script>
+  <style>.replay-video{display:block;width:100%;height:auto;border-radius:6px;background:#fff;margin-top:.5rem}</style>
+</head>
+<body>
+<main id="main-content" class="viz-root">
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Monitoring Task Information Acquisition from Hindsight Outcomes</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Dimitris Panagopoulos,</span>
+            <span class="author-block">Adolfo Perrusquía,</span>
+            <span class="author-block">Weisi Guo</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Faculty of Engineering and Applied Science, Cranfield University</span>
+          </div>
+          <div class="is-size-6 publication-authors">
+            <span class="author-block">Under review</span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block"><a href="static/pdfs/resolver_ieee.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+              <span class="link-block"><a href="static/pdfs/resolver_supplement.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Supplementary</span></a></span>
+              <!--CODE-LINK: replace with the anonymised repository link -->
+              <span class="link-block"><a class="external-link button is-normal is-rounded is-dark btn-disabled" aria-disabled="true">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code (link to follow)</span></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <p class="tldr">Repetition is not stalling, and novelty is not progress. The <b>resolver</b> learns, from episodes whose answers were revealed afterwards, how much each observation moves the belief about the task answer, and raises an alarm when that information stops arriving while the answer is still open.</p>
+      <figure class="figure-block">
+        <img class="zoom" src="static/images/concept.png" alt="Two-by-two grid: repeated or novel behaviour against informative or uninformative observations, with predicted answer distributions">
+        <figcaption><b>Fig. 1.</b> Repetition and informativeness are distinct. Columns indicate whether observations provide information about the task answer, while rows indicate whether the agent repeats its behaviour. Circles denote observations, a dashed circle marks a noisy source, and grey marks a candidate already ruled out. The bars show predicted answer distributions after successive observations. A repetition monitor can flag the informative sequence in the upper left, while a novelty monitor can miss the uninformative sequence in the lower right, where new observations concern an excluded candidate. The strip below the grid summarises the alarm rule.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Autonomous agents gather observations to establish unknown task answers, yet behavioural signals such as repetition and novelty are unreliable indicators of whether those observations remain informative. Measuring task information directly typically requires an observation likelihood model, which may be unavailable. We propose the resolver, an external monitor that learns to measure information acquisition from completed episodes whose answers become known in hindsight. A sequential predictor estimates the answer distribution from observation histories, and the monitor accumulates the Kullback–Leibler (KL) divergence between successive predictions to detect periods of low information acquisition while the answer remains open. We evaluate the resolver in controlled search tasks and on recorded navigation trajectories. With exact beliefs, we demonstrate that signed statistics of net belief change cancel under conflicting evidence and raise false stall alarms, whereas accumulated KL divergence does not. With learned beliefs, our measure tracks exact expected information gain and, while the answer remains open, ranks stalled periods above productive ones more accurately than the evaluated behavioural and rule-based monitors. Finally, alarm thresholds calibrated without stall annotations remain conservative and miss some stalls, making reliable calibration the primary remaining limitation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">How it works</h2>
+    <div class="columns">
+      <div class="column"><p class="viz-title">1. Learn from hindsight</p><p>A recurrent predictor is trained on completed episodes whose answer was revealed, such as the room the key was found in. It maps the history of positions and sensor readings to a distribution over the possible answers. It does not read the agent's actions and needs no observation model.</p></div>
+      <div class="column"><p class="viz-title">2. Measure belief change</p><p>At run time the monitor sums the KL divergence between successive predictions over a sliding window. Because KL is never negative, conflicting readings cannot cancel each other out, which is the failure of signed statistics such as entropy reduction.</p></div>
+      <div class="column"><p class="viz-title">3. Alarm while the answer is open</p><p>An entropy gate suppresses alarms once the answer is settled. The alarm threshold is set from how much the learned belief drifts on windows without readings, so no stall annotations are needed.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Replay a test episode</h2>
+    <p class="mb-4">These are the two HiddenKeyRooms test episodes shown in Fig. 2 of the paper, replayed step by step from the logged poses and the frozen seed-0 resolver. Each video shows the map, the resolver belief, the windowed information and every monitor's alarms as the episode unfolds. Quantities marked * come from the exact posterior and are available only to the evaluator, not to any monitor. Each video is a recording of the interactive replay, one frame per step, made from the same exported frozen outputs. Use the player controls to pause, scrub or go full screen.</p>
+    <div class="viz-panel video-panel">
+      <div class="viz-controls">
+        <button class="seg-btn" data-src="static/videos/probe_dim.webm" data-poster="static/videos/probe_dim.jpg" data-caption="In (a) the agent keeps looking into the noisy room. From about step 44 the revisit and novelty monitors alarm, yet each look still moves the belief, and the label-free resolver stays silent.">(a) Informative repetition</button>
+        <button class="seg-btn" data-src="static/videos/wander_elim.webm" data-poster="static/videos/wander_elim.jpg" data-caption="In (b) the agent explores a room it has already ruled out. The behaviour looks new, but the belief no longer moves, and the exact stall label is on for most of the segment. The label-free threshold is conservative here, which is the calibration limitation the paper reports.">(b) Futile novelty</button>
+      </div>
+      <video class="replay-video" controls autoplay muted loop playsinline preload="metadata"></video>
+      <p class="viz-caption video-caption"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <p class="viz-title">Which belief-change statistic measures information? (Table I)</p>
+    <table class="results">
+      <thead><tr><th>Statistic</th><th>Needs answer?</th><th>HKR fidelity, learned</th><th>HKR fidelity, exact</th><th>Contradicting FA, learned</th><th>Contradicting FA, exact</th><th>AntMaze fidelity, learned</th></tr></thead>
+      <tbody>
+        <tr class="ours"><td>KL divergence</td><td>no</td><td>0.83 ± .02</td><td>0.99</td><td>1 ± 2%</td><td>0%</td><td>0.78</td></tr>
+        <tr><td>entropy reduction</td><td>no</td><td>0.77 ± .01</td><td>0.93</td><td>49 ± 8%</td><td>85%</td><td>0.72</td></tr>
+        <tr><td>log gain of true answer</td><td>yes</td><td>0.60 ± .02</td><td>0.91</td><td>80 ± 6%</td><td>97%</td><td>0.47</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Fidelity is the Spearman correlation of window sums with exact expected information. Contradicting FA is the share of productive HiddenKeyRooms windows with conflicting readings on which the statistic raises an alarm. Mean ± standard deviation over five seeds.</p>
+    <p class="viz-title">Ranking stalled above productive windows while the answer is open (AUROC, Table II)</p>
+    <table class="results">
+      <thead><tr><th>Monitor</th><th>HKR all</th><th>HKR repeated</th><th>HKR novel</th><th>AntMaze all</th><th>Teleport windows</th></tr></thead>
+      <tbody>
+        <tr><td>revisit</td><td>0.724</td><td>0.722</td><td>0.493</td><td>0.869</td><td>0.688</td></tr>
+        <tr><td>ETD-style novelty</td><td>0.837</td><td>0.826</td><td>0.877</td><td>0.911</td><td>0.639</td></tr>
+        <tr><td>AST, rooms</td><td>0.905</td><td>0.863</td><td>0.936</td><td>0.919</td><td>0.707</td></tr>
+        <tr class="ours"><td>resolver, stall-label-free</td><td>0.959</td><td>0.952</td><td>0.963</td><td>0.962</td><td>0.969</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Five seeds. Repeated and novel split HiddenKeyRooms windows by whether at least half the positions were revisited. Teleport restricts the teleport maze to windows that contain a teleport.</p>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/trajectory_pair.png" alt="Paper figure 2: two HiddenKeyRooms test episodes with maps, window sums and alarm rows">
+      <figcaption><b>Fig. 2.</b> Two HiddenKeyRooms test episodes. Each shows the longest segment of one behaviour that meets fixed conditions on exact information and revisit share, selected without monitor outputs (rule in the supplementary material). Curves are 12-step sums of exact expected information (blue, evaluator only*) and of learned belief change (orange). Rows below show stalled windows and each monitor's alarms. (a) Repeated probing of the dim room. (b) Wandering in a ruled-out room.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i> <span class="copy-text">Copy</span></button>
+    </div>
+    <pre id="bibtex-code"><code>@misc{panagopoulos2026resolver,
+  title  = {Monitoring Task Information Acquisition from Hindsight Outcomes},
+  author = {Panagopoulos, Dimitris and Perrusqu{\'i}a, Adolfo and Guo, Weisi},
+  note   = {Under review},
+  year   = {2026}
+}</code></pre>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
+    <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The replay videos were recorded from the interactive pages, which plot data exported from the frozen experiment outputs, without retraining.</p>
+  </div></div></div></div>
+</footer>
+<script>
+document.querySelectorAll('.video-panel').forEach(panel => {
+  const vid = panel.querySelector('video'), cap = panel.querySelector('.video-caption');
+  const btns = panel.querySelectorAll('.seg-btn'), sel = panel.querySelector('select');
+  const show = b => {
+    btns.forEach(x => x.classList.toggle('is-active', x === b));
+    vid.poster = b.dataset.poster; vid.src = b.dataset.src;
+    if (cap) cap.innerHTML = b.dataset.caption || '';
+    vid.play().catch(() => {});
+  };
+  btns.forEach(b => b.onclick = () => show(b));
+  if (sel) sel.onchange = () => {
+    btns.forEach(b => b.hidden = b.dataset.group !== sel.value);
+    show([...btns].find(b => b.dataset.group === sel.value));
+  };
+  if (sel) sel.onchange(); else show(btns[0]);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Acquisition-State Telemetry (AST): a model-free monitor that measures, at run time, whether information gathering is resolving declared task requirements, evaluated unchanged across eight domains.">
+  <meta name="citation_title" content="Model-Free Runtime Measurement of Task-Relevant Information">
+  <meta name="citation_author" content="Panagopoulos, Dimitris">
+  <meta name="citation_author" content="Perrusquía, Adolfo">
+  <meta name="citation_author" content="Xing, Yang">
+  <meta name="citation_author" content="Guo, Weisi">
+  <meta name="citation_publication_date" content="2026">
+  <meta name="citation_arxiv_id" content="2611.14111">
+  <title>Model-Free Runtime Measurement of Task-Relevant Information</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/viz.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/page.js"></script>
+  <style>.replay-video{display:block;width:100%;height:auto;border-radius:6px;background:#fff;margin-top:.5rem}</style>
+</head>
+<body>
+<main id="main-content" class="viz-root">
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Model-Free Runtime Measurement of Task-Relevant Information</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Dimitris Panagopoulos,</span>
+            <span class="author-block">Adolfo Perrusquía,</span>
+            <span class="author-block">Yang Xing,</span>
+            <span class="author-block">Weisi Guo</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Faculty of Engineering and Applied Science, Cranfield University</span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block"><a href="https://arxiv.org/pdf/2611.14111" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+              <span class="link-block"><a href="https://github.com/dimipan/ast-telemetry" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
+              <span class="link-block"><a href="https://arxiv.org/abs/2611.14111" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <p class="tldr">A system can stay busy without learning what its task needs. <b>Acquisition-State Telemetry (AST)</b> measures, while the system runs, whether incoming evidence is resolving the declared task requirements, using one frozen monitor across dialogue, grid exploration, robot manipulation and intent estimation.</p>
+      <figure class="figure-block">
+        <img class="zoom" src="static/images/fig1_key_idea.png" alt="Paper figure 1: three systems projected into a shared task-resolution frame, and two systems with equal activity but different acquisition">
+        <figcaption><b>Fig. 1. Distinguishing operational activity from information acquisition.</b> <b>a,</b> A conversation, a robot arm, and an inference engine generate observations through distinct mechanisms that share no common model, yet all pursue a structured task. Projecting each piece of evidence against task requirements places diverse applications into a shared coordinate frame running from an empty state to complete task resolution. <b>b,</b> Two systems exhibiting identical activity levels. Conventional monitors tracking operational liveness and binary task completion cannot distinguish between them prior to termination. Within the task frame, the divergence is immediate, as System A advances steadily towards full resolution with low friction, whereas System B repeatedly cycles through familiar representations while task requirements remain unfulfilled, triggering high friction.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Autonomous systems routinely monitor physical kinematics, environmental states and task completion outcomes. Existing methods plan information-seeking actions and interpret acquired observations, but they do not monitor whether the live process of information gathering is resolving the task. Consequently, a system can remain operationally active without resolving its outstanding mission requirements. We introduce Acquisition-State Telemetry (AST), a model-free architecture that evaluates ongoing information acquisition from observable evidence relative to declared task requirements. A replaceable domain interface maps raw observations to task-resolution coordinates and normalised comparative representations, which a fixed causal monitor processes into two continuous real-time signals. The first quantifies prospective progress across unresolved requirements, and the second quantifies informational friction, which arises when recurrent evidence yields negligible informational gain. We evaluated a single, unadjusted monitor configuration across eight domains, including search and rescue dialogue, spatial grid exploration, hierarchical capability acquisition, continuous robotic manipulation and probabilistic intent estimation. Across these domains, the friction channel distinguished unproductive stagnation from purposeful exploration before task completion. Friction during post-completion activity was strongly attenuated in robotic manipulation and partially attenuated in spatial exploration. In closed-loop reinforcement learning with friction-triggered early termination, policies penalised for informational friction reached full mission resolution in 83–87% of episodes, compared with at most 20% for unpenalised policies and for a baseline with matched operational costs.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Architecture</h2>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig2_architecture.png" alt="Paper figure 2: task binding, frozen causal monitor and downstream uses">
+      <figcaption><b>Fig. 2. The Acquisition-State Telemetry architecture.</b> <b>a,</b> A task binding maps observations to task-resolution coordinates and unit-norm comparative representations. <b>b,</b> The frozen causal monitor accumulates resolution and reports prospective progress and gain-gated friction. Friction combines representational recurrence, realised gain and residual unresolved volume. <b>c,</b> Downstream policies use telemetry for observation, reward shaping, intervention or termination without changing the monitoring rules.</figcaption>
+    </figure>
+    <div class="columns mt-5">
+      <div class="column"><p class="viz-title">Replaceable binding</p><p>Each domain declares its requirements and supplies two maps: how far an observation resolves each requirement, and a unit-norm representation for comparing evidence over time. Rules, pretrained encoders, expert scores or language-model ensembles can fill this role.</p></div>
+      <div class="column"><p class="viz-title">Frozen monitor</p><p>The same causal monitor, with the same parameters, runs on every domain. It keeps the attained resolution of each requirement, which never decreases within an episode, and needs no observation or transition model.</p></div>
+      <div class="column"><p class="viz-title">Two signals</p><p><i>Prospective progress</i> across unresolved requirements, and <i>informational friction</i>, which rises when evidence keeps recurring without gain while requirements remain open.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Explore the telemetry</h2>
+    <p class="mb-4">Each trace is a recorded run from the paper's experiments, as written by the frozen monitor. Pick a domain and a run. Bars show the attained resolution of every declared requirement. Alongside are friction, mean resolution and total prospective progress over the run. The diagnostic threshold is θ = 0.20 and a requirement counts as complete at 0.80. Each video is a recording of the interactive replay, one frame per step, made from the same exported frozen outputs. Use the player controls to pause, scrub or go full screen.</p>
+    <div class="viz-panel video-panel">
+      <div class="viz-controls"><label for="ast-group" class="is-size-7">Domain</label><select id="ast-group"><option value="sar">SAR dialogue (Fig. 3)</option><option value="metaworld">MetaWorld pick-and-place (Fig. 4)</option><option value="rl">Closed-loop PPO, condition B (Fig. 5)</option><option value="minigrid">MiniGrid exploration (App. Fig.)</option><option value="metaworld2">MetaWorld injected loops (App. Fig.)</option><option value="crafter">Crafter (repository output, not a paper figure)</option><option value="boir">BOIR intent estimation (repository output, not a paper figure)</option><option value="annomi">AnnoMI counselling (App. Fig.)</option><option value="maptask">HCRC Map Task (repository output, not a paper figure)</option><option value="multiwoz">MultiWOZ (repository output, not a paper figure)</option></select></div>
+      <div class="viz-controls">
+        <button class="seg-btn" data-src="static/videos/sar_0.webm" data-poster="static/videos/sar_0.jpg" data-group="sar" data-caption="">Child corpus, regime S1</button>
+        <button class="seg-btn" data-src="static/videos/sar_1.webm" data-poster="static/videos/sar_1.jpg" data-group="sar" data-caption="">Child corpus, regime S2</button>
+        <button class="seg-btn" data-src="static/videos/sar_2.webm" data-poster="static/videos/sar_2.jpg" data-group="sar" data-caption="">Child corpus, regime S3</button>
+        <button class="seg-btn" data-src="static/videos/metaworld_0.webm" data-poster="static/videos/metaworld_0.jpg" data-group="metaworld" data-caption="">Uniform-random policy</button>
+        <button class="seg-btn" data-src="static/videos/metaworld_1.webm" data-poster="static/videos/metaworld_1.jpg" data-group="metaworld" data-caption="">Scripted policy</button>
+        <button class="seg-btn" data-src="static/videos/rl_0.webm" data-poster="static/videos/rl_0.jpg" data-group="rl" data-caption="">PPO Baseline</button>
+        <button class="seg-btn" data-src="static/videos/rl_1.webm" data-poster="static/videos/rl_1.jpg" data-group="rl" data-caption="">PPO Full-AST</button>
+        <button class="seg-btn" data-src="static/videos/minigrid_0.webm" data-poster="static/videos/minigrid_0.jpg" data-group="minigrid" data-caption="">Loops in unexplored sectors (I1)</button>
+        <button class="seg-btn" data-src="static/videos/minigrid_1.webm" data-poster="static/videos/minigrid_1.jpg" data-group="minigrid" data-caption="">Loops in explored sectors (I2)</button>
+        <button class="seg-btn" data-src="static/videos/metaworld2_0.webm" data-poster="static/videos/metaworld2_0.jpg" data-group="metaworld2" data-caption="">Pre-grasp orbiting (I1)</button>
+        <button class="seg-btn" data-src="static/videos/metaworld2_1.webm" data-poster="static/videos/metaworld2_1.jpg" data-group="metaworld2" data-caption="">Post-goal holding (I2)</button>
+        <button class="seg-btn" data-src="static/videos/crafter_0.webm" data-poster="static/videos/crafter_0.jpg" data-group="crafter" data-caption="">Clean</button>
+        <button class="seg-btn" data-src="static/videos/crafter_1.webm" data-poster="static/videos/crafter_1.jpg" data-group="crafter" data-caption="">Injected no-op loops</button>
+        <button class="seg-btn" data-src="static/videos/boir_0.webm" data-poster="static/videos/boir_0.jpg" data-group="boir" data-caption="">Scenario S1, trial 01</button>
+        <button class="seg-btn" data-src="static/videos/boir_1.webm" data-poster="static/videos/boir_1.jpg" data-group="boir" data-caption="">Scenario S3, trial 01</button>
+        <button class="seg-btn" data-src="static/videos/annomi_0.webm" data-poster="static/videos/annomi_0.jpg" data-group="annomi" data-caption="">Session 16, lowest mean friction</button>
+        <button class="seg-btn" data-src="static/videos/annomi_1.webm" data-poster="static/videos/annomi_1.jpg" data-group="annomi" data-caption="">Session 93, highest mean friction</button>
+        <button class="seg-btn" data-src="static/videos/maptask_0.webm" data-poster="static/videos/maptask_0.jpg" data-group="maptask" data-caption="">Dialogue q8ec7, lowest mean friction</button>
+        <button class="seg-btn" data-src="static/videos/maptask_1.webm" data-poster="static/videos/maptask_1.jpg" data-group="maptask" data-caption="">Dialogue q3nc1, highest mean friction</button>
+        <button class="seg-btn" data-src="static/videos/multiwoz_0.webm" data-poster="static/videos/multiwoz_0.jpg" data-group="multiwoz" data-caption="">Dialogue SNG0285, lowest mean friction</button>
+        <button class="seg-btn" data-src="static/videos/multiwoz_1.webm" data-poster="static/videos/multiwoz_1.jpg" data-group="multiwoz" data-caption="">Dialogue SNG0403, highest mean friction</button>
+      </div>
+      <video class="replay-video" controls autoplay muted loop playsinline preload="metadata"></video>
+      <p class="viz-caption">Traces marked “repository output” come from the same frozen runs but are not drawn as figures in the paper. Friction markers are hidden on runs longer than 90 exchanges.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <p class="viz-title">Friction discriminates injected stalling in non-linguistic domains (Study 3, θ = 0.20)</p>
+    <table class="results">
+      <thead><tr><th>Condition</th><th>AUC</th><th>Precision @θ</th><th>Recall @θ</th><th>Span coverage</th><th>SI event</th><th>SI clean</th></tr></thead>
+      <tbody>
+        <tr><td>MiniGrid I1 (residual stall)</td><td>0.882</td><td>0.742</td><td>0.745</td><td>0.800</td><td>0.334</td><td>0.103</td></tr>
+        <tr><td>MiniGrid I2 (post-goal loiter)</td><td>0.715</td><td>0.455</td><td>0.467</td><td>0.500</td><td>0.179</td><td>0.106</td></tr>
+        <tr><td>Crafter (injected no-op loop)</td><td>0.767</td><td>0.853</td><td>0.698</td><td>0.952</td><td>0.509</td><td>0.133</td></tr>
+        <tr><td>MetaWorld I1 (pre-grasp orbit)</td><td>0.983</td><td>0.800</td><td>1.000</td><td>1.000</td><td>0.999</td><td>0.051</td></tr>
+        <tr><td>MetaWorld I2 (post-goal holding)</td><td>0.499</td><td>0.213</td><td>0.036</td><td>0.050</td><td>0.039</td><td>0.041</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">I1 is stalling while requirements remain open, where alarms are wanted. I2 is repetition after task completion, where a low AUC means friction is suppressed, as intended. SI event and SI clean are mean friction inside injected loops and in nominal execution.</p>
+    <p class="viz-title">Closed-loop PPO with friction-triggered early stopping (condition B)</p>
+    <table class="results">
+      <thead><tr><th>Policy variant</th><th>Categories resolved</th><th>Total knowledge</th><th>Full-resolution rate</th><th>Mean friction</th><th>Stall burden (%)</th></tr></thead>
+      <tbody>
+        <tr><td>Baseline</td><td>2.37 [1.67, 3.10]</td><td>0.348 [0.275, 0.426]</td><td>0.07 [0.00, 0.17]</td><td>0.119 [0.101, 0.132]</td><td>26.53 [21.34, 31.98]</td></tr>
+        <tr><td>Coupled-Blind</td><td>3.53 [2.67, 4.37]</td><td>0.515 [0.431, 0.596]</td><td>0.20 [0.10, 0.30]</td><td>0.065 [0.048, 0.084]</td><td>12.90 [8.86, 17.43]</td></tr>
+        <tr><td>AST-Obs</td><td>1.73 [0.73, 3.03]</td><td>0.266 [0.151, 0.398]</td><td>0.10 [0.00, 0.27]</td><td>0.367 [0.279, 0.442]</td><td>37.47 [27.58, 45.78]</td></tr>
+        <tr class="ours"><td>Full-AST</td><td>6.93 [6.23, 7.60]</td><td>0.772 [0.698, 0.844]</td><td>0.83 [0.73, 0.93]</td><td>0.005 [0.002, 0.009]</td><td>0.00 [0.00, 0.00]</td></tr>
+        <tr class="ours"><td>AST-Pen</td><td>7.07 [6.33, 7.77]</td><td>0.787 [0.709, 0.861]</td><td>0.87 [0.77, 0.97]</td><td>0.004 [0.002, 0.007]</td><td>0.00 [0.00, 0.00]</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Means and 95% bootstrap confidence intervals over 10 random seeds, each averaged over the three SAR corpora. Under budget termination (condition A) all variants resolve 7.67 to 8.00 categories. The full table is in the paper.</p>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Figures</h2>
+    <div class="gallery">
+      <figure><img src="static/images/fig3_sar.png" alt="Paper figure 3: AST telemetry across SAR inquiry regimes"><figcaption><b>Fig. 3.</b> AST telemetry across controlled SAR inquiry regimes (child corpus, expert scores). S1 advances to full resolution with negligible friction, whereas S2 and S3 stall before completion with friction excursions close to 1.</figcaption></figure>
+      <figure><img src="static/images/fig4_metaworld.png" alt="Paper figure 4: AST telemetry on MetaWorld pick-and-place"><figcaption><b>Fig. 4.</b> MetaWorld pick-and-place (seed 0). A uniform-random policy resolves none of the milestones and friction saturates near 1. The scripted controller resolves the four milestones in sequence.</figcaption></figure>
+      <figure><img src="static/images/fig5_rl.png" alt="Paper figure 5: closed-loop PPO episodes"><figcaption><b>Fig. 5.</b> Closed-loop PPO under friction-triggered early stopping (condition B, child corpus, seed 0). The Baseline policy ends at the third exchange with no category resolved. Full-AST resolves all eight categories in eight exchanges.</figcaption></figure>
+      <figure><img src="static/images/supp_minigrid.png" alt="Appendix figure: MiniGrid seed 0"><figcaption><b>MiniGrid, seed 0.</b> I1 loops in incomplete sectors during exchanges 8 to 19 and 40 to 49. I2 loops in completed sectors during exchanges 55 to 66.</figcaption></figure>
+      <figure><img src="static/images/supp_metaworld.png" alt="Appendix figure: MetaWorld seed 0"><figcaption><b>MetaWorld, seed 0.</b> Pre-grasp orbiting during exchanges 2 to 15 raises friction above threshold on all 14 exchanges. Goal holding after completion raises none.</figcaption></figure>
+      <figure><img src="static/images/supp_annomi.png" alt="Appendix figure: AnnoMI sessions"><figcaption><b>AnnoMI.</b> Session 16 has the lowest mean friction (0.075) and session 93 the highest (0.442, stall burden 58%). Both received high clinical-quality ratings.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i> <span class="copy-text">Copy</span></button>
+    </div>
+    <pre id="bibtex-code"><code>@article{panagopoulos2026modelfree,
+  title   = {Model-Free Runtime Measurement of Task-Relevant Information},
+  author  = {Panagopoulos, Dimitris and Perrusqu{\'i}a, Adolfo and Xing, Yang and Guo, Weisi},
+  journal = {arXiv preprint arXiv:2611.14111},
+  year    = {2026}
+}</code></pre>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
+    <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The replay videos were recorded from the interactive pages, which plot data exported from the frozen experiment outputs, without retraining.</p>
+  </div></div></div></div>
+</footer>
+<script>
+document.querySelectorAll('.video-panel').forEach(panel => {
+  const vid = panel.querySelector('video'), cap = panel.querySelector('.video-caption');
+  const btns = panel.querySelectorAll('.seg-btn'), sel = panel.querySelector('select');
+  const show = b => {
+    btns.forEach(x => x.classList.toggle('is-active', x === b));
+    vid.poster = b.dataset.poster; vid.src = b.dataset.src;
+    if (cap) cap.innerHTML = b.dataset.caption || '';
+    vid.play().catch(() => {});
+  };
+  btns.forEach(b => b.onclick = () => show(b));
+  if (sel) sel.onchange = () => {
+    btns.forEach(b => b.hidden = b.dataset.group !== sel.value);
+    show([...btns].find(b => b.dataset.group === sel.value));
+  };
+  if (sel) sel.onchange(); else show(btns[0]);
+});
+</script>
+</body>
+</html>

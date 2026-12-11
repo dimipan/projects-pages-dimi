@@ -1,0 +1,149 @@
+[
+ {
+  "group": "sar",
+  "group_title": "SAR dialogue (Fig. 3)",
+  "run": "Child corpus, regime S1",
+  "file": "static/videos/sar_0.webm",
+  "steps": 20
+ },
+ {
+  "group": "sar",
+  "group_title": "SAR dialogue (Fig. 3)",
+  "run": "Child corpus, regime S2",
+  "file": "static/videos/sar_1.webm",
+  "steps": 20
+ },
+ {
+  "group": "sar",
+  "group_title": "SAR dialogue (Fig. 3)",
+  "run": "Child corpus, regime S3",
+  "file": "static/videos/sar_2.webm",
+  "steps": 20
+ },
+ {
+  "group": "metaworld",
+  "group_title": "MetaWorld pick-and-place (Fig. 4)",
+  "run": "Uniform-random policy",
+  "file": "static/videos/metaworld_0.webm",
+  "steps": 50
+ },
+ {
+  "group": "metaworld",
+  "group_title": "MetaWorld pick-and-place (Fig. 4)",
+  "run": "Scripted policy",
+  "file": "static/videos/metaworld_1.webm",
+  "steps": 50
+ },
+ {
+  "group": "rl",
+  "group_title": "Closed-loop PPO, condition B (Fig. 5)",
+  "run": "PPO Baseline",
+  "file": "static/videos/rl_0.webm",
+  "steps": 3
+ },
+ {
+  "group": "rl",
+  "group_title": "Closed-loop PPO, condition B (Fig. 5)",
+  "run": "PPO Full-AST",
+  "file": "static/videos/rl_1.webm",
+  "steps": 8
+ },
+ {
+  "group": "minigrid",
+  "group_title": "MiniGrid exploration (App. Fig.)",
+  "run": "Loops in unexplored sectors (I1)",
+  "file": "static/videos/minigrid_0.webm",
+  "steps": 80
+ },
+ {
+  "group": "minigrid",
+  "group_title": "MiniGrid exploration (App. Fig.)",
+  "run": "Loops in explored sectors (I2)",
+  "file": "static/videos/minigrid_1.webm",
+  "steps": 80
+ },
+ {
+  "group": "metaworld2",
+  "group_title": "MetaWorld injected loops (App. Fig.)",
+  "run": "Pre-grasp orbiting (I1)",
+  "file": "static/videos/metaworld2_0.webm",
+  "steps": 50
+ },
+ {
+  "group": "metaworld2",
+  "group_title": "MetaWorld injected loops (App. Fig.)",
+  "run": "Post-goal holding (I2)",
+  "file": "static/videos/metaworld2_1.webm",
+  "steps": 50
+ },
+ {
+  "group": "crafter",
+  "group_title": "Crafter (repository output, not a paper figure)",
+  "run": "Clean",
+  "file": "static/videos/crafter_0.webm",
+  "steps": 9
+ },
+ {
+  "group": "crafter",
+  "group_title": "Crafter (repository output, not a paper figure)",
+  "run": "Injected no-op loops",
+  "file": "static/videos/crafter_1.webm",
+  "steps": 8
+ },
+ {
+  "group": "boir",
+  "group_title": "BOIR intent estimation (repository output, not a paper figure)",
+  "run": "Scenario S1, trial 01",
+  "file": "static/videos/boir_0.webm",
+  "steps": 7
+ },
+ {
+  "group": "boir",
+  "group_title": "BOIR intent estimation (repository output, not a paper figure)",
+  "run": "Scenario S3, trial 01",
+  "file": "static/videos/boir_1.webm",
+  "steps": 21
+ },
+ {
+  "group": "annomi",
+  "group_title": "AnnoMI counselling (App. Fig.)",
+  "run": "Session 16, lowest mean friction",
+  "file": "static/videos/annomi_0.webm",
+  "steps": 12
+ },
+ {
+  "group": "annomi",
+  "group_title": "AnnoMI counselling (App. Fig.)",
+  "run": "Session 93, highest mean friction",
+  "file": "static/videos/annomi_1.webm",
+  "steps": 12
+ },
+ {
+  "group": "maptask",
+  "group_title": "HCRC Map Task (repository output, not a paper figure)",
+  "run": "Dialogue q8ec7, lowest mean friction",
+  "file": "static/videos/maptask_0.webm",
+  "steps": 45
+ },
+ {
+  "group": "maptask",
+  "group_title": "HCRC Map Task (repository output, not a paper figure)",
+  "run": "Dialogue q3nc1, highest mean friction",
+  "file": "static/videos/maptask_1.webm",
+  "steps": 41
+ },
+ {
+  "group": "multiwoz",
+  "group_title": "MultiWOZ (repository output, not a paper figure)",
+  "run": "Dialogue SNG0285, lowest mean friction",
+  "file": "static/videos/multiwoz_0.webm",
+  "steps": 7
+ },
+ {
+  "group": "multiwoz",
+  "group_title": "MultiWOZ (repository output, not a paper figure)",
+  "run": "Dialogue SNG0403, highest mean friction",
+  "file": "static/videos/multiwoz_1.webm",
+  "steps": 4
+ }
+]

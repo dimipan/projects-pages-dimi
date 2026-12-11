@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A prospective monitor that assesses a chosen action before its outcome by the budget-averaged opportunity gap, learned offline from episodes with hindsight answers.">
+  <title>Prospective Monitoring of Information-Seeking Actions from Offline Experience</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/viz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/page.js"></script>
+  <style>.replay-video{display:block;width:100%;height:auto;border-radius:6px;background:#fff;margin-top:.5rem}</style>
+</head>
+<body>
+<main id="main-content" class="viz-root">
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">Prospective Monitoring of Information-Seeking Actions from Offline Experience</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Dimitris Panagopoulos,</span>
+            <span class="author-block">Adolfo Perrusquía,</span>
+            <span class="author-block">Weisi Guo</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Faculty of Engineering and Applied Science, Cranfield University</span>
+          </div>
+          <div class="is-size-6 publication-authors">
+            <span class="author-block">Under review</span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block"><a href="static/pdfs/reachable_ieee.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
+              <span class="link-block"><a href="static/pdfs/reachable_supplement.pdf" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Supplementary</span></a></span>
+              <!--CODE-LINK: replace with the anonymised repository link -->
+              <span class="link-block"><a class="external-link button is-normal is-rounded is-dark btn-disabled" aria-disabled="true">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code (link to follow)</span></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <p class="tldr">An action that yields no evidence now may be preparing for later evidence, delaying it, or coming after there is nothing left to learn. The <b>opportunity gap</b> tells these apart before the outcome, by asking how much attainable information the chosen action gives up at every future-action budget.</p>
+      <figure class="figure-block">
+        <img class="zoom" src="static/images/fig1_schematic.png" alt="Schematic: reachable information and information with the first action fixed, as functions of the budget, for three cases">
+        <figcaption><b>Fig. 1.</b> Schematic illustration of reachable task information V*<sub>k</sub>(h<sub>t</sub>) (solid) and the information obtainable with the first action fixed Q*<sub>k</sub>(h<sub>t</sub>, a) (dashed) as functions of the future-action budget k. Their difference, Δ*<sub>k</sub>(h<sub>t</sub>, a) = V*<sub>k</sub>(h<sub>t</sub>) − Q*<sub>k</sub>(h<sub>t</sub>, a), is the opportunity gap at that budget. (a) The chosen action preserves access to evidence. (b) The action delays access with the shaded band marking budgets with a positive gap. (c) No further informative evidence is reachable within the evaluated budgets. Averaging the gaps across budgets gives the averaged gap Δ̄*<sub>H</sub>(h<sub>t</sub>, a).</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Information-seeking agents often take actions that yield no immediate evidence. Such actions may prepare access to later evidence, delay it, or occur after useful evidence is exhausted, and measures of information already acquired cannot distinguish these cases. We propose a prospective monitor that assesses a chosen action before its outcome, without altering the agent’s policy. For each future-action budget, it compares the best information attainable from the current history with the best attainable when the chosen action is taken first. Their difference, the opportunity gap, is averaged across budgets so that a delay counts wherever it reduces attainable information. The monitor also reports reachable information, which measures how much information remains attainable from the current history. We estimate both quantities offline from episodes with hindsight answers. A sequential predictor supplies information rewards, and value learning estimates attainable information at each budget. In controlled spatial search, exact values show that a single generous budget conceals delay, whereas budget averaging or discounting recovers the distinction. Across spatial-search and interview tasks, the learned averaged gap ranks scripted stalls above productive behaviour more accurately than one-step and single-budget alternatives and a matched discounted critic. However, learned values remain optimistic after evidence is exhausted, even with exact rewards, and at larger budgets are less accurate in absolute terms than the predictor’s belief entropy.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">How it works</h2>
+    <div class="columns">
+      <div class="column"><p class="viz-title">1. Rewards from hindsight</p><p>A sequential predictor, trained on episodes whose answers became known afterwards, turns each observation into an information reward in bits.</p></div>
+      <div class="column"><p class="viz-title">2. Values at every budget</p><p>Offline value learning estimates the information attainable within k future actions, from the current history (reachable information) and with the chosen action taken first, for every budget up to H.</p></div>
+      <div class="column"><p class="viz-title">3. Average the gap</p><p>The difference between the two is the opportunity gap at budget k. Averaging it over budgets counts a delay wherever it lowers attainable information, which a single generous budget would hide.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Step through a recorded segment</h2>
+    <p class="mb-4">These are the three recorded HiddenKeyRooms test segments of Fig. 2 in the paper, for predictor 0 and learner seed 0. In all three the agent learns almost nothing at the moment, so a measure of information already acquired cannot tell them apart. The top right chart is the live version of Fig. 1, drawn from learned values at the current step. Exact values come from dynamic programming with the specified observation model and appear at budgets 8 and 16, for reference only. Each video is a recording of the interactive replay, one frame per step, made from the same exported frozen outputs. Use the player controls to pause, scrub or go full screen.</p>
+    <div class="viz-panel video-panel">
+      <div class="viz-controls">
+        <button class="seg-btn" data-src="static/videos/towards.webm" data-poster="static/videos/towards.jpg" data-caption="In (a) evidence is still reachable and the action keeps it within reach, so the averaged gap stays low.">(a) Moving towards evidence</button>
+        <button class="seg-btn" data-src="static/videos/stall.webm" data-poster="static/videos/stall.jpg" data-caption="In (b) evidence is reachable but the scripted stall puts it off, so the gap rises above 1/16 bit. Steps outside the evaluated states, the first step and those after the key is held, are left blank.">(b) Avoidable stall</button>
+        <button class="seg-btn" data-src="static/videos/exhausted.webm" data-poster="static/videos/exhausted.jpg" data-caption="In (c) nothing is left to learn. The exact reachable value is near zero, while the learned value stays optimistic, which is the main limitation the paper reports.">(c) Nothing left to learn</button>
+      </div>
+      <video class="replay-video" controls autoplay muted loop playsinline preload="metadata"></video>
+      <p class="viz-caption video-caption"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <p class="viz-title">Exact quantities ranking scripted stalling above search on quiet steps (AUROC, Table I)</p>
+    <table class="results">
+      <thead><tr><th>Measurement</th><th>HKR, H = 16</th><th>HKR, H = 24</th><th>Witness, H = 12</th></tr></thead>
+      <tbody>
+        <tr><td>Reachable value</td><td>0.56</td><td>0.65</td><td>0.48</td></tr>
+        <tr><td>One-step gap</td><td>0.55</td><td>0.55</td><td>0.64</td></tr>
+        <tr><td>Fixed-budget gap</td><td>0.54</td><td>0.50</td><td>0.79</td></tr>
+        <tr class="ours"><td>Budget-averaged gap</td><td>0.83</td><td>0.84</td><td>0.97</td></tr>
+        <tr><td>Discounted gap (γ = 0.5 to 0.99)</td><td colspan="2" style="text-align:center">0.83 (all tested γ)</td><td>–</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Chance is 0.50. The discounted comparison uses one 48-stage planner per discount factor (not the displayed budgets) and is computed in HKR only.</p>
+    <p class="viz-title">Learned diagnosis with the hindsight learner (AUROC, Table II)</p>
+    <table class="results">
+      <thead><tr><th>Measurement</th><th>HKR, H = 8</th><th>HKR, H = 16</th><th>Witness, H = 8</th><th>Witness, H = 12</th></tr></thead>
+      <tbody>
+        <tr><td colspan="5" style="text-align:left;color:#475569"><i>Behaviour-defined comparison</i></td></tr>
+        <tr><td>One-step gap</td><td>.61–.67</td><td>.61–.67</td><td>.68–.73</td><td>.68–.73</td></tr>
+        <tr><td>Fixed-budget gap</td><td>.73–.76</td><td>.67–.69</td><td>.74–.78</td><td>.70–.73</td></tr>
+        <tr><td>Discounted gap</td><td>.69–.73</td><td>.71–.73</td><td>.69–.75</td><td>.72–.75</td></tr>
+        <tr class="ours"><td>Budget-averaged gap</td><td>.77–.79</td><td>.77–.78</td><td>.82–.85</td><td>.81–.83</td></tr>
+        <tr><td colspan="5" style="text-align:left;color:#475569"><i>Equal-value comparison (prespecified)</i></td></tr>
+        <tr class="ours"><td>Budget-averaged gap</td><td>.79–.82</td><td>.82–.84</td><td>.89–.93</td><td>.87–.92</td></tr>
+        <tr><td>Reachable value</td><td>.36–.45</td><td>.36–.45</td><td>.38–.42</td><td>.38–.40</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">AUROC averaged over learner seeds, ranges over five answer predictors. Top, behaviour-defined comparison on quiet steps. Bottom, prespecified equal-value moving-action comparison using exact-gap labels. The discounted row is a matched learned critic with γ = (H − 1)/(H + 2).</p>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_segments.png" alt="Paper figure 2: three recorded segments with recent belief change, reachable information and averaged gap">
+      <figcaption><b>Fig. 2.</b> Recorded HiddenKeyRooms segments for predictor 0 and learner seed 0. The rows show recent belief change, reachable information and the averaged gap at H = 16. Solid curves show learned values and dashed curves show exact values. The dotted line marks 1/16 bit. Segments represent movement towards evidence, avoidable delay and exhausted information. Selection uses exact quantities and controller modes, without monitor outputs (rule in the supplementary material).</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <div class="bibtex-header">
+      <h2 class="title">BibTeX</h2>
+      <button class="copy-bibtex-btn" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i> <span class="copy-text">Copy</span></button>
+    </div>
+    <pre id="bibtex-code"><code>@misc{panagopoulos2026reachable,
+  title  = {Prospective Monitoring of Information-Seeking Actions from Offline Experience},
+  author = {Panagopoulos, Dimitris and Perrusqu{\'i}a, Adolfo and Guo, Weisi},
+  note   = {Under review},
+  year   = {2026}
+}</code></pre>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
+    <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>. The interactive explorer plots values exported from the frozen experiment outputs, without retraining.</p>
+  </div></div></div></div>
+</footer>
+<script>
+document.querySelectorAll('.video-panel').forEach(panel => {
+  const vid = panel.querySelector('video'), cap = panel.querySelector('.video-caption');
+  const btns = panel.querySelectorAll('.seg-btn'), sel = panel.querySelector('select');
+  const show = b => {
+    btns.forEach(x => x.classList.toggle('is-active', x === b));
+    vid.poster = b.dataset.poster; vid.src = b.dataset.src;
+    if (cap) cap.innerHTML = b.dataset.caption || '';
+    vid.play().catch(() => {});
+  };
+  btns.forEach(b => b.onclick = () => show(b));
+  if (sel) sel.onchange = () => {
+    btns.forEach(b => b.hidden = b.dataset.group !== sel.value);
+    show([...btns].find(b => b.dataset.group === sel.value));
+  };
+  if (sel) sel.onchange(); else show(btns[0]);
+});
+</script>
+</body>
+</html>
