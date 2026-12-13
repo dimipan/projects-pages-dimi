@@ -74,7 +74,7 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Autonomous systems routinely monitor physical kinematics, environmental states and task completion outcomes. Existing methods plan information-seeking actions and interpret acquired observations, but they do not monitor whether the live process of information gathering is resolving the task. Consequently, a system can remain operationally active without resolving its outstanding mission requirements. We introduce Acquisition-State Telemetry (AST), a model-free architecture that evaluates ongoing information acquisition from observable evidence relative to declared task requirements. A replaceable domain interface maps raw observations to task-resolution coordinates and normalised comparative representations, which a fixed causal monitor processes into two continuous real-time signals. The first quantifies prospective progress across unresolved requirements, and the second quantifies informational friction, which arises when recurrent evidence yields negligible informational gain. We evaluated a single, unadjusted monitor configuration across eight domains, including search and rescue dialogue, spatial grid exploration, hierarchical capability acquisition, continuous robotic manipulation and probabilistic intent estimation. Across these domains, the friction channel distinguished unproductive stagnation from purposeful exploration before task completion. Friction during post-completion activity was strongly attenuated in robotic manipulation and partially attenuated in spatial exploration. In closed-loop reinforcement learning with friction-triggered early termination, policies penalised for informational friction reached full mission resolution in 83–87% of episodes, compared with at most 20% for unpenalised policies and for a baseline with matched operational costs.</p>
+          <p>Autonomous systems routinely monitor physical kinematics, environmental states and task completion outcomes, yet a system can remain operationally active without resolving its outstanding mission requirements. Information-seeking methods plan which observations to acquire, and runtime monitors check observations against specifications or nominal behaviour. Here we measure the acquisition process itself. We introduce Acquisition-State Telemetry (AST), a model-free architecture that evaluates ongoing information acquisition from observable evidence relative to declared task requirements. A replaceable domain interface maps raw observations to task-resolution coordinates and normalised comparative representations, which a fixed causal monitor processes into two continuous signals, prospective progress across unresolved requirements and informational friction, which arises when recurrent evidence yields negligible gain. We evaluated a single, unadjusted monitor configuration across eight domains, from search and rescue dialogue to robotic manipulation and probabilistic intent estimation. The progress channel anticipated the next resolved requirement above chance in all five domains for which next-gain predictions are reported. Friction distinguished unproductive stagnation from purposeful exploration before task resolution, and simpler recurrence and no-gain detectors matched or exceeded it in some conditions. Friction was attenuated during late-stage and post-success activity, with no alarms on labelled loop exchanges whose targeted requirement had reached the completion threshold. Policies trained with a friction penalty under friction-triggered early termination reached full mission resolution in 83–87% of episodes, compared with at most 20% for unpenalised policies and an operational-cost baseline, and their completion outcomes were unchanged when evaluated under a stopping rule that does not use friction.</p>
         </div>
       </div>
     </div>
@@ -110,10 +110,10 @@
         <button class="seg-btn" data-src="static/videos/metaworld_1.webm" data-poster="static/videos/metaworld_1.jpg" data-group="metaworld" data-caption="">Scripted policy</button>
         <button class="seg-btn" data-src="static/videos/rl_0.webm" data-poster="static/videos/rl_0.jpg" data-group="rl" data-caption="">PPO Baseline</button>
         <button class="seg-btn" data-src="static/videos/rl_1.webm" data-poster="static/videos/rl_1.jpg" data-group="rl" data-caption="">PPO Full-AST</button>
-        <button class="seg-btn" data-src="static/videos/minigrid_0.webm" data-poster="static/videos/minigrid_0.jpg" data-group="minigrid" data-caption="">Loops in unexplored sectors (I1)</button>
-        <button class="seg-btn" data-src="static/videos/minigrid_1.webm" data-poster="static/videos/minigrid_1.jpg" data-group="minigrid" data-caption="">Loops in explored sectors (I2)</button>
+        <button class="seg-btn" data-src="static/videos/minigrid_0.webm" data-poster="static/videos/minigrid_0.jpg" data-group="minigrid" data-caption="">Loops during exploration (I1)</button>
+        <button class="seg-btn" data-src="static/videos/minigrid_1.webm" data-poster="static/videos/minigrid_1.jpg" data-group="minigrid" data-caption="">Scheduled late-stage loops (I2)</button>
         <button class="seg-btn" data-src="static/videos/metaworld2_0.webm" data-poster="static/videos/metaworld2_0.jpg" data-group="metaworld2" data-caption="">Pre-grasp orbiting (I1)</button>
-        <button class="seg-btn" data-src="static/videos/metaworld2_1.webm" data-poster="static/videos/metaworld2_1.jpg" data-group="metaworld2" data-caption="">Post-goal holding (I2)</button>
+        <button class="seg-btn" data-src="static/videos/metaworld2_1.webm" data-poster="static/videos/metaworld2_1.jpg" data-group="metaworld2" data-caption="">Post-success holding (I2)</button>
         <button class="seg-btn" data-src="static/videos/crafter_0.webm" data-poster="static/videos/crafter_0.jpg" data-group="crafter" data-caption="">Clean</button>
         <button class="seg-btn" data-src="static/videos/crafter_1.webm" data-poster="static/videos/crafter_1.jpg" data-group="crafter" data-caption="">Injected no-op loops</button>
         <button class="seg-btn" data-src="static/videos/boir_0.webm" data-poster="static/videos/boir_0.jpg" data-group="boir" data-caption="">Scenario S1, trial 01</button>
@@ -139,14 +139,26 @@
       <thead><tr><th>Condition</th><th>AUC</th><th>Precision @θ</th><th>Recall @θ</th><th>Span coverage</th><th>SI event</th><th>SI clean</th></tr></thead>
       <tbody>
         <tr><td>MiniGrid I1 (residual stall)</td><td>0.882</td><td>0.742</td><td>0.745</td><td>0.800</td><td>0.334</td><td>0.103</td></tr>
-        <tr><td>MiniGrid I2 (post-goal loiter)</td><td>0.715</td><td>0.455</td><td>0.467</td><td>0.500</td><td>0.179</td><td>0.106</td></tr>
+        <tr><td>MiniGrid I2 (scheduled late-stage loop)</td><td>0.715</td><td>0.455</td><td>0.467</td><td>0.500</td><td>0.179</td><td>0.106</td></tr>
         <tr><td>Crafter (injected no-op loop)</td><td>0.767</td><td>0.853</td><td>0.698</td><td>0.952</td><td>0.509</td><td>0.133</td></tr>
         <tr><td>MetaWorld I1 (pre-grasp orbit)</td><td>0.983</td><td>0.800</td><td>1.000</td><td>1.000</td><td>0.999</td><td>0.051</td></tr>
-        <tr><td>MetaWorld I2 (post-goal holding)</td><td>0.499</td><td>0.213</td><td>0.036</td><td>0.050</td><td>0.039</td><td>0.041</td></tr>
+        <tr><td>MetaWorld I2 (post-success holding)</td><td>0.499</td><td>0.213</td><td>0.036</td><td>0.050</td><td>0.039</td><td>0.041</td></tr>
       </tbody>
     </table>
-    <p class="table-caption">I1 is stalling while requirements remain open, where alarms are wanted. I2 is repetition after task completion, where a low AUC means friction is suppressed, as intended. SI event and SI clean are mean friction inside injected loops and in nominal execution.</p>
-    <p class="viz-title">Closed-loop PPO with friction-triggered early stopping (condition B)</p>
+    <p class="table-caption">I1 is stalling while requirements remain open, where alarms are wanted. I2 is repetition scheduled late in the episode (MiniGrid) or after simulator success (MetaWorld), where lower alarm rates mean stronger suppression. No alarm fell on a labelled exchange whose targeted requirement had reached the completion threshold. SI event and SI clean are mean friction inside injected loops and in nominal execution.</p>
+    <p class="viz-title">Simpler detectors on the same trajectories</p>
+<table class="results">
+<thead><tr><th>Condition</th><th>Measure</th><th>AST</th><th>Recurrence only</th><th>No-gain counter, gated on global completion</th></tr></thead>
+<tbody>
+<tr><td>MiniGrid I1</td><td>ROC-AUC</td><td>0.882</td><td>0.946</td><td>0.799</td></tr>
+<tr><td>Crafter injected</td><td>ROC-AUC</td><td>0.767</td><td>0.702</td><td>0.610</td></tr>
+<tr><td>MetaWorld I1</td><td>ROC-AUC</td><td>0.983</td><td>0.969</td><td>0.977</td></tr>
+<tr><td>MiniGrid I2</td><td>Alarm rate on labelled exchanges</td><td>0.467</td><td>0.996</td><td>0.858</td></tr>
+<tr><td>MetaWorld I2</td><td>Alarm rate on labelled exchanges</td><td>0.036</td><td>1.000</td><td>0.050</td></tr>
+</tbody>
+</table>
+<p class="table-caption">No detector was best in every condition. Recurrence alone ranks MiniGrid stalls best but alarms on 75% of nominal exchanges and on nearly every late-stage exchange. The gated no-gain counter matches AST in MetaWorld, where injected loops yield no gain, and falls behind in Crafter, where gains arrive as discrete milestones. In I2 a lower alarm rate means stronger suppression. The full comparison, with ungated and locally gated counters, is in Appendix E.1 of the paper.</p>
+<p class="viz-title">Closed-loop PPO with friction-triggered early stopping (condition B)</p>
     <table class="results">
       <thead><tr><th>Policy variant</th><th>Categories resolved</th><th>Total knowledge</th><th>Full-resolution rate</th><th>Mean friction</th><th>Stall burden (%)</th></tr></thead>
       <tbody>
@@ -157,7 +169,7 @@
         <tr class="ours"><td>AST-Pen</td><td>7.07 [6.33, 7.77]</td><td>0.787 [0.709, 0.861]</td><td>0.87 [0.77, 0.97]</td><td>0.004 [0.002, 0.007]</td><td>0.00 [0.00, 0.00]</td></tr>
       </tbody>
     </table>
-    <p class="table-caption">Means and 95% bootstrap confidence intervals over 10 random seeds, each averaged over the three SAR corpora. Under budget termination (condition A) all variants resolve 7.67 to 8.00 categories. The full table is in the paper.</p>
+    <p class="table-caption">Means and 95% bootstrap confidence intervals over 10 random seeds, each averaged over the three SAR corpora. Under budget termination (condition A) all variants resolve 7.67 to 8.00 categories. Evaluated under a stopping rule that does not use friction (three consecutive exchanges without gain), every one of the 300 policies kept its completion outcome. The full tables are in the paper.</p>
   </div>
 </section>
 
@@ -168,8 +180,8 @@
       <figure><img src="static/images/fig3_sar.png" alt="Paper figure 3: AST telemetry across SAR inquiry regimes"><figcaption><b>Fig. 3.</b> AST telemetry across controlled SAR inquiry regimes (child corpus, expert scores). S1 advances to full resolution with negligible friction, whereas S2 and S3 stall before completion with friction excursions close to 1.</figcaption></figure>
       <figure><img src="static/images/fig4_metaworld.png" alt="Paper figure 4: AST telemetry on MetaWorld pick-and-place"><figcaption><b>Fig. 4.</b> MetaWorld pick-and-place (seed 0). A uniform-random policy resolves none of the milestones and friction saturates near 1. The scripted controller resolves the four milestones in sequence.</figcaption></figure>
       <figure><img src="static/images/fig5_rl.png" alt="Paper figure 5: closed-loop PPO episodes"><figcaption><b>Fig. 5.</b> Closed-loop PPO under friction-triggered early stopping (condition B, child corpus, seed 0). The Baseline policy ends at the third exchange with no category resolved. Full-AST resolves all eight categories in eight exchanges.</figcaption></figure>
-      <figure><img src="static/images/supp_minigrid.png" alt="Appendix figure: MiniGrid seed 0"><figcaption><b>MiniGrid, seed 0.</b> I1 loops in incomplete sectors during exchanges 8 to 19 and 40 to 49. I2 loops in completed sectors during exchanges 55 to 66.</figcaption></figure>
-      <figure><img src="static/images/supp_metaworld.png" alt="Appendix figure: MetaWorld seed 0"><figcaption><b>MetaWorld, seed 0.</b> Pre-grasp orbiting during exchanges 2 to 15 raises friction above threshold on all 14 exchanges. Goal holding after completion raises none.</figcaption></figure>
+      <figure><img src="static/images/supp_minigrid.png" alt="Appendix figure: MiniGrid seed 0"><figcaption><b>MiniGrid, seed 0.</b> I1 loops during exploration, exchanges 8 to 19 and 40 to 49. I2 loops scheduled late in the episode, exchanges 55 to 66.</figcaption></figure>
+      <figure><img src="static/images/supp_metaworld.png" alt="Appendix figure: MetaWorld seed 0"><figcaption><b>MetaWorld, seed 0.</b> Pre-grasp orbiting during exchanges 2 to 15 raises friction above threshold on all 14 exchanges. Goal holding after simulator success raises none.</figcaption></figure>
       <figure><img src="static/images/supp_annomi.png" alt="Appendix figure: AnnoMI sessions"><figcaption><b>AnnoMI.</b> Session 16 has the lowest mean friction (0.075) and session 93 the highest (0.442, stall burden 58%). Both received high clinical-quality ratings.</figcaption></figure>
     </div>
   </div>

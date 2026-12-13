@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LUCIFER: an inference-only middleware that grounds external evidence and recommends options from observed outcomes, through a typed interface shared by different decision-makers.">
+  <title>LUCIFER: A Typed Middleware Interface for Externalising Semantic Reasoning from Decision-Making</title>
+  <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
+  <link rel="stylesheet" href="static/css/bulma.min.css">
+  <link rel="stylesheet" href="static/css/index.css">
+  <link rel="stylesheet" href="static/css/viz.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script defer src="static/js/fontawesome.all.min.js"></script>
+  <script defer src="static/js/page.js"></script>
+</head>
+<body>
+<main id="main-content" class="viz-root">
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <h1 class="title is-1 publication-title">LUCIFER: A Typed Middleware Interface for Externalising Semantic Reasoning from Decision-Making</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Dimitris Panagopoulos,</span>
+            <span class="author-block">Adolfo Perrusquía,</span>
+            <span class="author-block">Weisi Guo</span>
+          </div>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">Faculty of Engineering and Applied Science, Cranfield University</span>
+          </div>
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <span class="link-block"><a class="external-link button is-normal is-rounded is-dark btn-disabled" aria-disabled="true">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (under review)</span></a></span>
+              <span class="link-block"><a class="external-link button is-normal is-rounded is-dark btn-disabled" aria-disabled="true">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code (coming soon)</span></a></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <p class="tldr">Semantic reasoning is usually built into one decision-maker and cannot be reused by another. <b>LUCIFER</b> moves it into a shared middleware. One service turns reports into typed objects that each client converts into a prior, a potential and a hard constraint. A second service recommends options from the outcomes the client has already observed. A reinforcement learner and a search-based planner use the same services, and each keeps full control of its own decisions.</p>
+      <figure class="figure-block">
+        <img class="zoom" src="static/images/fig1_architecture.png" alt="Paper figure 1: Grounding and Discovery services above the Signal Contract, client adapter and action selection below">
+        <figcaption><b>Fig. 1.</b> Grounding maps external evidence to <i>C</i>, while Discovery returns advisory options from client-supplied context, available options and interaction records. The client adapter instantiates the Grounding signals using its task model, and the client retains action selection.</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>Autonomous systems must interpret external evidence and draw on observable interaction outcomes to inform their decisions during execution. However, coupling semantic reasoning with decision-making limits its reuse across autonomous systems and makes their respective contributions to task performance difficult to distinguish. We propose LUCIFER, an inference-only middleware architecture that externalises evidence interpretation and outcome-informed option recommendation through a typed interface. With the proposed framework, we investigate how common semantic services can support heterogeneous decision-makers while preserving their autonomy and accommodating interchangeable reasoning backends. We evaluate our framework through component benchmarks and controlled search-and-rescue experiments involving hierarchical reinforcement learning and search-based planning. Our results show that language models offer advantages over conventional language-processing methods as linguistic complexity increases. Furthermore, under the prescribed exclusion conditions and with validated grounding, we demonstrate that a common admissibility constraint prevents post-collection hazard collisions in successful missions across both decision-makers. While outcome-informed advice improves query selection in both clients, its contribution to mission completion depends on their respective task bottlenecks. We also show that language-model and elimination-rule advisors achieve similar observed performance when operating on retained interaction outcomes alone. These findings demonstrate the applicability of externalised semantic reasoning across distinct decision-making architectures and highlight how the proposed framework enables the investigation of semantic assistance independently of the underlying learning or planning mechanisms.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Architecture</h2>
+    <div class="columns mt-2">
+      <div class="column"><p class="viz-title">Grounding</p><p>Mission reports, including corrections and relational references, are turned into typed semantic objects. Each object names an entity, its category and the decision contexts it affects. Language models and conventional parsers can fill this service.</p></div>
+      <div class="column"><p class="viz-title">Signal Contract</p><p>The contract fixes the source, type and authority of each signal. From a grounded object the client's adapter builds a soft policy prior, a soft potential for reward shaping and a hard admissible-option constraint, using the client's own task model.</p></div>
+      <div class="column"><p class="viz-title">Discovery</p><p>Given the client's context, its available options and the outcomes it has observed, Discovery recommends an option. The recommendation is advisory. A language model and a simple elimination rule can fill the same slot without any change to the client.</p></div>
+    </div>
+    <p>Client parameters, values, gradients and optimisation state never leave the client. The study uses a 5×5 search-and-rescue gridworld with constructed mission reports, 26 abstract collection options and two clients, a hierarchical reinforcement learner and an A* planner.</p>
+  </div>
+</section>
+
+<section class="section hero is-light">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Results</h2>
+    <p class="viz-title">Grounding accuracy (%) by report regime</p>
+    <table class="results">
+      <thead><tr><th>Type</th><th>Method</th><th>Standard</th><th>Messy</th><th>Advanced</th><th>Latency (s)</th></tr></thead>
+      <tbody>
+        <tr><td>Traditional</td><td>Rule-based parser</td><td>75.3</td><td>20.8</td><td>22.5</td><td>–</td></tr>
+        <tr><td>Traditional</td><td>FLAIR NER + keywords</td><td>91.7</td><td>72.0</td><td>36.7</td><td>–</td></tr>
+        <tr><td>LLM</td><td>Gemma2 (9B)</td><td>88.6</td><td><b>100.0</b></td><td>54.5</td><td>1.23</td></tr>
+        <tr><td>LLM</td><td>Gemma3 (27B)</td><td>94.2</td><td>94.0</td><td>64.0</td><td>3.43</td></tr>
+        <tr><td>LLM</td><td>GPT-OSS (20B)</td><td>98.3</td><td>99.3</td><td>77.7</td><td>4.32</td></tr>
+        <tr><td>LLM</td><td>Qwen3 (32B)</td><td><b>99.4</b></td><td><b>100.0</b></td><td>81.3</td><td>22.52</td></tr>
+        <tr class="ours"><td>LLM</td><td>Qwen3 (8B)</td><td>97.0</td><td><b>100.0</b></td><td><b>91.0</b></td><td>10.45</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Adjusted accuracy over 33 benchmark reports. Conventional baselines fall to 22.5% and 36.7% once reports contain retractions and relational references (Advanced), whereas Qwen3-8B reaches 91.0% at less than half the latency of Qwen3-32B.</p>
+
+    <p class="viz-title">One constraint and one advisor, two different clients</p>
+    <table class="results">
+      <thead><tr><th>Client</th><th>Configuration</th><th>Mission success (%)</th><th>Query accuracy (%)</th><th>Safe mission success (%)</th></tr></thead>
+      <tbody>
+        <tr><td>Hierarchical RL</td><td>Baseline</td><td>14.4 ± 1.7</td><td>4.0 ± 0.7</td><td>5.0 ± 1.1</td></tr>
+        <tr><td>Hierarchical RL</td><td>+G (constraint)</td><td>22.8 ± 1.5</td><td>3.9 ± 0.9</td><td>22.8 ± 1.5</td></tr>
+        <tr><td>Hierarchical RL</td><td>+D (advice)</td><td>14.7 ± 1.6</td><td>100.0 ± 0.0</td><td>4.9 ± 1.0</td></tr>
+        <tr class="ours"><td>Hierarchical RL</td><td>+G+D</td><td>22.9 ± 1.8</td><td>100.0 ± 0.0</td><td>22.9 ± 1.8</td></tr>
+        <tr><td>A* planner</td><td>Baseline</td><td>6.6 ± 3.8</td><td>5.0 ± 1.0</td><td>2.5 ± 2.8</td></tr>
+        <tr><td>A* planner</td><td>+G (constraint)</td><td>6.6 ± 3.8</td><td>5.0 ± 1.0</td><td>6.6 ± 3.8</td></tr>
+        <tr><td>A* planner</td><td>+D (advice)</td><td>100.0 ± 0.0</td><td>100.0 ± 0.0</td><td>34.4 ± 8.6</td></tr>
+        <tr class="ours"><td>A* planner</td><td>+G+D</td><td>100.0 ± 0.0</td><td>100.0 ± 0.0</td><td>100.0 ± 0.0</td></tr>
+      </tbody>
+    </table>
+    <p class="table-caption">Mean ± std over 40 runs, Discovery backend Gemma2 (9B) with the collection protocol given. Under validated grounding, the constraint removes post-collection hazard collisions in successful missions for both clients (safe success equals mission success). Advice brings query accuracy to ceiling in both, but it raises mission success only in the planner, where queries limit completion. The learner's bottleneck is navigation.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <h2 class="title is-3">Figures</h2>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_discovery.png" alt="Paper figure: query accuracy and mission success under different Discovery sources">
+      <figcaption><b>Discovery from observed outcomes.</b> With the collection order withheld, Gemma2 learns from outcome records and reaches 87.6% query accuracy in the learner and 76.8% in the planner. Without cross-episode memory it falls to 5.8%. A simple elimination rule fed the same records performs similarly. Advice changes mission success only in the planner.</figcaption>
+    </figure>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_sensitivity.png" alt="Paper figure: sensitivity to advisor accuracy, query budget and route-prior weight">
+      <figcaption><b>Sensitivity.</b> (a) Planner success follows [1 − (1 − <i>p</i>)<sup>10</sup>]<sup>3</sup> as the accuracy <i>p</i> of a simulated advisor grows, whereas the learner stays near 23%. (b) Without Discovery, planner success follows (<i>b</i>/26)<sup>3</sup> in the query budget <i>b</i>, so advice matters most when queries are scarce. (c) The learner is stable for route-prior weights from 2 to 20.</figcaption>
+    </figure>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_learning.png" alt="Paper figure: learning and collision curves of the grounding variants and the coupled client">
+      <figcaption><b>Signal-level learning dynamics.</b> The prior gives directional guidance and reaches 97.9% late-window success alongside the full signal set. The constraint alone keeps collisions at zero throughout training but supplies no route. A coupled learner that reads the report inside its own state reaches 77.4% and retains residual collisions, and its knowledge cannot be reused by another client.</figcaption>
+    </figure>
+    <p class="table-caption">Scope. The study uses a discrete gridworld with constructed reports and validated, static grounded objects. The safety findings apply under these conditions. The effects of grounding errors, multi-report updates and responder language are left for future work.</p>
+  </div>
+</section>
+
+</main>
+<footer class="footer">
+  <div class="container"><div class="columns is-centered"><div class="column is-8"><div class="content">
+    <p>This page was built using the <a href="https://github.com/eliahuhorwitz/Academic-project-page-template" target="_blank">Academic Project Page Template</a> which was adopted from the <a href="https://nerfies.github.io" target="_blank">Nerfies</a> project page. This website is licensed under a <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/" target="_blank">Creative Commons Attribution-ShareAlike 4.0 International License</a>.</p>
+  </div></div></div></div>
+</footer>
+</body>
+</html>
