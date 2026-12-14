@@ -3,15 +3,14 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Acquisition-State Telemetry (AST): a model-free monitor that measures, at run time, whether information gathering is resolving declared task requirements, evaluated unchanged across eight domains.">
-  <meta name="citation_title" content="Model-Free Runtime Measurement of Task-Relevant Information">
+  <meta name="description" content="Acquisition-State Telemetry (AST): a task-referenced formulation that represents information acquisition as a causal state of attained resolution over declared requirements, without a model of the process that generates the evidence.">
+  <meta name="citation_title" content="Task-Referenced Representation and Measurement of Information Acquisition">
   <meta name="citation_author" content="Panagopoulos, Dimitris">
   <meta name="citation_author" content="Perrusquía, Adolfo">
   <meta name="citation_author" content="Xing, Yang">
   <meta name="citation_author" content="Guo, Weisi">
   <meta name="citation_publication_date" content="2026">
-  <meta name="citation_arxiv_id" content="2611.14111">
-  <title>Model-Free Runtime Measurement of Task-Relevant Information</title>
+  <title>Task-Referenced Representation and Measurement of Information Acquisition</title>
   <link rel="icon" type="image/x-icon" href="static/images/favicon.ico">
   <link rel="stylesheet" href="static/css/bulma.min.css">
   <link rel="stylesheet" href="static/css/index.css">
@@ -30,7 +29,7 @@
     <div class="container is-max-desktop">
       <div class="columns is-centered">
         <div class="column has-text-centered">
-          <h1 class="title is-1 publication-title">Model-Free Runtime Measurement of Task-Relevant Information</h1>
+          <h1 class="title is-1 publication-title">Task-Referenced Representation and Measurement of Information Acquisition</h1>
           <div class="is-size-5 publication-authors">
             <span class="author-block">Dimitris Panagopoulos,</span>
             <span class="author-block">Adolfo Perrusquía,</span>
@@ -42,12 +41,12 @@
           </div>
           <div class="column has-text-centered">
             <div class="publication-links">
-              <span class="link-block"><a href="https://arxiv.org/pdf/2611.14111" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper</span></a></span>
-              <span class="link-block"><a href="https://github.com/dimipan/ast-telemetry" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="fab fa-github"></i></span><span>Code</span></a></span>
+              <span class="link-block"><a class="external-link button is-normal is-rounded is-dark btn-disabled" aria-disabled="true">
+                <span class="icon"><i class="fas fa-file-pdf"></i></span><span>Paper (coming soon)</span></a></span>
+              <span class="link-block"><a href="https://github.com/dimipan/ast-telemetry/tree/v2.1" target="_blank" class="external-link button is-normal is-rounded is-dark">
+                <span class="icon"><i class="fab fa-github"></i></span><span>Code (v2.1)</span></a></span>
               <span class="link-block"><a href="https://arxiv.org/abs/2611.14111" target="_blank" class="external-link button is-normal is-rounded is-dark">
-                <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv</span></a></span>
+                <span class="icon"><i class="ai ai-arxiv"></i></span><span>arXiv (earlier version)</span></a></span>
             </div>
           </div>
         </div>
@@ -59,10 +58,10 @@
 <section class="hero teaser">
   <div class="container is-max-desktop">
     <div class="hero-body">
-      <p class="tldr">A system can stay busy without learning what its task needs. <b>Acquisition-State Telemetry (AST)</b> measures, while the system runs, whether incoming evidence is resolving the declared task requirements, using one frozen monitor across dialogue, grid exploration, robot manipulation and intent estimation.</p>
+      <p class="tldr">The activity of an information-seeking process does not show how its acquisition of task-relevant information unfolds. <b>Acquisition-State Telemetry (AST)</b> takes the declared task requirements as the reference. It represents acquisition as a causal state of attained resolution, interpreted by a semantic binding and read by measurement functions, without a model of the process that generates the evidence.</p>
       <figure class="figure-block">
-        <img class="zoom" src="static/images/fig1_key_idea.png" alt="Paper figure 1: three systems projected into a shared task-resolution frame, and two systems with equal activity but different acquisition">
-        <figcaption><b>Fig. 1. Distinguishing operational activity from information acquisition.</b> <b>a,</b> A conversation, a robot arm, and an inference engine generate observations through distinct mechanisms that share no common model, yet all pursue a structured task. Projecting each piece of evidence against task requirements places diverse applications into a shared coordinate frame running from an empty state to complete task resolution. <b>b,</b> Two systems exhibiting identical activity levels. Conventional monitors tracking operational liveness and binary task completion cannot distinguish between them prior to termination. Within the task frame, the divergence is immediate, as System A advances steadily towards full resolution with low friction, whereas System B repeatedly cycles through familiar representations while task requirements remain unfulfilled, triggering high friction.</figcaption>
+        <img class="zoom" src="static/images/fig_concept.png" alt="Fig. 1: processes with their own bindings and requirement coordinates, and two processes with comparable activity but different acquisition">
+        <figcaption><b>Fig. 1. Acquisition referenced to the task.</b> <b>a,</b> Processes with different generating mechanisms produce evidence of different kinds. A semantic binding for each process and task interprets the evidence against declared requirements, and a causal state accumulates their attained resolution. The state has the same form for every process, while its requirement coordinates belong to each binding and are not shared across processes. <b>b,</b> Schematic of two processes with comparable activity. Process A advances and completes its requirements, whereas the requirements of process B remain partly resolved while activity continues. The shaded area is the mean outstanding resolution 1&nbsp;&minus;&nbsp;&upsilon;&#772;(<i>t</i>), which is part of the state. Progress and friction are measurements read from such histories (Fig. 2). The heat strips and curves are illustrations, not data.</figcaption>
       </figure>
     </div>
   </div>
@@ -74,7 +73,7 @@
       <div class="column is-four-fifths">
         <h2 class="title is-3">Abstract</h2>
         <div class="content has-text-justified">
-          <p>Autonomous systems routinely monitor physical kinematics, environmental states and task completion outcomes, yet a system can remain operationally active without resolving its outstanding mission requirements. Information-seeking methods plan which observations to acquire, and runtime monitors check observations against specifications or nominal behaviour. Here we measure the acquisition process itself. We introduce Acquisition-State Telemetry (AST), a model-free architecture that evaluates ongoing information acquisition from observable evidence relative to declared task requirements. A replaceable domain interface maps raw observations to task-resolution coordinates and normalised comparative representations, which a fixed causal monitor processes into two continuous signals, prospective progress across unresolved requirements and informational friction, which arises when recurrent evidence yields negligible gain. We evaluated a single, unadjusted monitor configuration across eight domains, from search and rescue dialogue to robotic manipulation and probabilistic intent estimation. The progress channel anticipated the next resolved requirement above chance in all five domains for which next-gain predictions are reported. Friction distinguished unproductive stagnation from purposeful exploration before task resolution, and simpler recurrence and no-gain detectors matched or exceeded it in some conditions. Friction was attenuated during late-stage and post-success activity, with no alarms on labelled loop exchanges whose targeted requirement had reached the completion threshold. Policies trained with a friction penalty under friction-triggered early termination reached full mission resolution in 83–87% of episodes, compared with at most 20% for unpenalised policies and an operational-cost baseline, and their completion outcomes were unchanged when evaluated under a stopping rule that does not use friction.</p>
+          <p>The evolution of an information-seeking process does not necessarily reveal how its acquisition of task-relevant information unfolds. Activity can continue without resolving outstanding requirements, and actions that yield nothing immediately can prepare later gains. We introduce Acquisition-State Telemetry (AST), a task-referenced formulation for representing and examining acquisition without requiring a model of the process that generates the evidence. A semantic binding relates incoming evidence to declared requirements, a causal state accumulates their attained resolution, and measurement functions characterise prospective progress and informational friction. This separates evidence interpretation from state construction and allows different measurements to be derived from the same acquisition state. Across dialogue, exploration, manipulation and probabilistic inference, the representation reveals distinct temporal structures of acquisition, from single-step slot filling to many small increments and sustained activity after completion. Rescoring the same dialogues with a language-model ensemble changes completion, co-advancement and plateaus while the evidence and the monitoring mechanism stay fixed. Alternative measurements derived from shared acquisition states differ in their sensitivity to resolution granularity, attribution and completion. The formulation provides a basis for investigating acquisition dynamics and for constructing diagnostic and supervisory measurements suited to the informational requirements of individual processes.</p>
         </div>
       </div>
     </div>
@@ -83,25 +82,25 @@
 
 <section class="section">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">Architecture</h2>
+    <h2 class="title is-3">Formulation</h2>
     <figure class="figure-block">
-      <img class="zoom" src="static/images/fig2_architecture.png" alt="Paper figure 2: task binding, frozen causal monitor and downstream uses">
-      <figcaption><b>Fig. 2. The Acquisition-State Telemetry architecture.</b> <b>a,</b> A task binding maps observations to task-resolution coordinates and unit-norm comparative representations. <b>b,</b> The frozen causal monitor accumulates resolution and reports prospective progress and gain-gated friction. Friction combines representational recurrence, realised gain and residual unresolved volume. <b>c,</b> Downstream policies use telemetry for observation, reward shaping, intervention or termination without changing the monitoring rules.</figcaption>
+      <img class="zoom" src="static/images/fig_architecture.png" alt="Fig. 2: semantic binding, causal acquisition state and measurement functions, with downstream use">
+      <figcaption><b>Fig. 2. Architecture of Acquisition-State Telemetry.</b> The semantic binding &#x212C; interprets evidence against the declared requirements. The causal update <i>U</i> accumulates attained resolution and keeps the parts of the bound history that the measurements use. Measurement functions &Psi;<sub>P</sub> and &Psi;<sub>F</sub> read prospective progress and friction from the state, optionally with further declared task knowledge such as prerequisites and thresholds. The examples beneath each channel are the implementations examined in this study, with PE<sup>B</sup> and SI<sup>&perp;</sup> as reference implementations. Downstream use leaves &#x212C; and <i>U</i> unchanged, although the actions it induces change later evidence and therefore later states.</figcaption>
     </figure>
     <div class="columns mt-5">
-      <div class="column"><p class="viz-title">Replaceable binding</p><p>Each domain declares its requirements and supplies two maps: how far an observation resolves each requirement, and a unit-norm representation for comparing evidence over time. Rules, pretrained encoders, expert scores or language-model ensembles can fill this role.</p></div>
-      <div class="column"><p class="viz-title">Frozen monitor</p><p>The same causal monitor, with the same parameters, runs on every domain. It keeps the attained resolution of each requirement, which never decreases within an episode, and needs no observation or transition model.</p></div>
-      <div class="column"><p class="viz-title">Two signals</p><p><i>Prospective progress</i> across unresolved requirements, and <i>informational friction</i>, which rises when evidence keeps recurring without gain while requirements remain open.</p></div>
+      <div class="column"><p class="viz-title">Semantic binding</p><p><i>b<sub>t</sub></i> = &#x212C;(<i>y<sub>t</sub></i>). Each process and task declares its requirements and a binding that scores how far the evidence resolves each one. Resolution scores alone determine the attained-resolution trajectory. An evidence representation and an attribution are kept when a measurement needs them. Rules, expert scores, pretrained encoders or language-model ensembles can fill this role.</p></div>
+      <div class="column"><p class="viz-title">Causal acquisition state</p><p>&#x1D49C;<sub><i>t</i></sub> = <i>U</i>(&#x1D49C;<sub><i>t</i>&minus;1</sub>, <i>b<sub>t</sub></i>). Attained resolution keeps the highest score each requirement has reached within an episode. Its increments and the outstanding resolution 1&nbsp;&minus;&nbsp;&upsilon;<sub><i>i</i></sub> are part of the state. No explicit model of the generating process is required, although the process itself may contain one.</p></div>
+      <div class="column"><p class="viz-title">Measurement functions</p><p><b>P</b>(<i>t</i>) = &Psi;<sub>P</sub>(&#x1D49C;<sub><i>t</i></sub>) gives a prospective assessment of later acquisition for each requirement. <i>F</i>(<i>t</i>) = &Psi;<sub>F</sub>(&#x1D49C;<sub><i>t</i></sub>) relates ongoing activity to persistent non-advancement. Different measurements can be derived from the same state, and their properties belong to each implementation.</p></div>
     </div>
   </div>
 </section>
 
 <section class="section hero is-light">
   <div class="container is-max-desktop">
-    <h2 class="title is-3">Explore the telemetry</h2>
-    <p class="mb-4">Each trace is a recorded run from the paper's experiments, as written by the frozen monitor. Pick a domain and a run. Bars show the attained resolution of every declared requirement. Alongside are friction, mean resolution and total prospective progress over the run. The diagnostic threshold is θ = 0.20 and a requirement counts as complete at 0.80. Each video is a recording of the interactive replay, one frame per step, made from the same exported frozen outputs. Use the player controls to pause, scrub or go full screen.</p>
+    <h2 class="title is-3">Explore the acquisition state</h2>
+    <p class="mb-4">Each trace is a released run of the paper's substrates. Pick a substrate and a run. Bars show the acquisition state, the attained resolution of every declared requirement. Beside it are two reference measurements read from that state, the friction readout SI<sup>&perp;</sup> and the total of the progress readout PE<sup>B</sup>, together with mean attained resolution. Resolution values are binding-specific and not comparable across substrates. The friction threshold is θ = 0.20, and a requirement counts as complete at 0.80, which is distinct from full resolution and from simulator success. Each video is a recording of the interactive replay, one frame per step, made from the same exported frozen outputs. Use the player controls to pause, scrub or go full screen.</p>
     <div class="viz-panel video-panel">
-      <div class="viz-controls"><label for="ast-group" class="is-size-7">Domain</label><select id="ast-group"><option value="sar">SAR dialogue (Fig. 3)</option><option value="metaworld">MetaWorld pick-and-place (Fig. 4)</option><option value="rl">Closed-loop PPO, condition B (Fig. 5)</option><option value="minigrid">MiniGrid exploration (App. Fig.)</option><option value="metaworld2">MetaWorld injected loops (App. Fig.)</option><option value="crafter">Crafter (repository output, not a paper figure)</option><option value="boir">BOIR intent estimation (repository output, not a paper figure)</option><option value="annomi">AnnoMI counselling (App. Fig.)</option><option value="maptask">HCRC Map Task (repository output, not a paper figure)</option><option value="multiwoz">MultiWOZ (repository output, not a paper figure)</option></select></div>
+      <div class="viz-controls"><label for="ast-group" class="is-size-7">Domain</label><select id="ast-group"><option value="sar">SAR dialogue (expert scores)</option><option value="metaworld">MetaWorld pick-and-place</option><option value="rl">Closed-loop PPO, SAR, condition B</option><option value="minigrid">MiniGrid exploration</option><option value="metaworld2">MetaWorld with injected loops</option><option value="crafter">Crafter</option><option value="boir">BOIR intent estimation</option><option value="annomi">AnnoMI counselling</option><option value="maptask">HCRC Map Task</option><option value="multiwoz">MultiWOZ</option></select></div>
       <div class="viz-controls">
         <button class="seg-btn" data-src="static/videos/sar_0.webm" data-poster="static/videos/sar_0.jpg" data-group="sar" data-caption="">Child corpus, regime S1</button>
         <button class="seg-btn" data-src="static/videos/sar_1.webm" data-poster="static/videos/sar_1.jpg" data-group="sar" data-caption="">Child corpus, regime S2</button>
@@ -126,7 +125,7 @@
         <button class="seg-btn" data-src="static/videos/multiwoz_1.webm" data-poster="static/videos/multiwoz_1.jpg" data-group="multiwoz" data-caption="">Dialogue SNG0403, highest mean friction</button>
       </div>
       <video class="replay-video" controls autoplay muted loop playsinline preload="metadata"></video>
-      <p class="viz-caption">Traces marked “repository output” come from the same frozen runs but are not drawn as figures in the paper. Friction markers are hidden on runs longer than 90 exchanges.</p>
+      <p class="viz-caption">All traces are released runs of ast-telemetry v2.0, unchanged in v2.1. Attribution is defined by each binding, so a bold requirement is the questioned category in SAR but, for example, the requirement that gained in Crafter and MetaWorld. Friction markers are hidden on runs longer than 90 exchanges.</p>
     </div>
   </div>
 </section>
@@ -134,56 +133,39 @@
 <section class="section">
   <div class="container is-max-desktop">
     <h2 class="title is-3">Results</h2>
-    <p class="viz-title">Friction discriminates injected stalling in non-linguistic domains (Study 3, θ = 0.20)</p>
+    <p class="viz-title">Acquisition has observable temporal structure</p>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_acquisition.png" alt="Fig. 3: attained resolution per requirement in SAR, MultiWOZ, MiniGrid and MetaWorld">
+      <figcaption><b>Fig. 3. Acquisition structures in four substrates.</b> Attained resolution &upsilon;<sub><i>i</i></sub>(<i>t</i>) of each declared requirement against the native exchange index, with the aggregate gain &Sigma;<sub><i>i</i></sub>&Delta;&upsilon;<sub><i>i</i></sub>(<i>t</i>) below. Requirement labels are those of each binding, and resolution values and aggregate gains are binding-specific and not comparable across panels. Selection rule, fixed before drawing: SAR child corpus with expert scores, the MultiWOZ session of median length, seed 0 of MiniGrid condition I1 and seed 0 of the scripted MetaWorld controller. <b>a,</b> SAR under systematic inquiry (S1) and repetitive questioning (S2), with circles marking the questioned category. <b>b,</b> MultiWOZ, in which each slot resolves in one step. <b>c,</b> MiniGrid, in which sectors resolve in many small increments. Dashed vertical lines bound the injected loop exchanges, which are shaded in the gain row. <b>d,</b> MetaWorld, in which the controller remains active after simulator success (vertical line).</figcaption>
+    </figure>
     <table class="results">
-      <thead><tr><th>Condition</th><th>AUC</th><th>Precision @θ</th><th>Recall @θ</th><th>Span coverage</th><th>SI event</th><th>SI clean</th></tr></thead>
+      <thead><tr><th>Substrate</th><th>Granularity</th><th>Attribution</th><th>Intermittency</th><th>First-update completion</th><th>Increments to completion</th><th>Co-advancement</th><th>Open in plateaus &ge; 3</th><th>Post-completion</th><th>Final completion</th></tr></thead>
       <tbody>
-        <tr><td>MiniGrid I1 (residual stall)</td><td>0.882</td><td>0.742</td><td>0.745</td><td>0.800</td><td>0.334</td><td>0.103</td></tr>
-        <tr><td>MiniGrid I2 (scheduled late-stage loop)</td><td>0.715</td><td>0.455</td><td>0.467</td><td>0.500</td><td>0.179</td><td>0.106</td></tr>
-        <tr><td>Crafter (injected no-op loop)</td><td>0.767</td><td>0.853</td><td>0.698</td><td>0.952</td><td>0.509</td><td>0.133</td></tr>
-        <tr><td>MetaWorld I1 (pre-grasp orbit)</td><td>0.983</td><td>0.800</td><td>1.000</td><td>1.000</td><td>0.999</td><td>0.051</td></tr>
-        <tr><td>MetaWorld I2 (post-success holding)</td><td>0.499</td><td>0.213</td><td>0.036</td><td>0.050</td><td>0.039</td><td>0.041</td></tr>
+        <tr><td>SAR S1</td><td>graded</td><td>action</td><td>0.55</td><td>0.21</td><td>1.83</td><td>0.09</td><td>0.00</td><td>0.33</td><td>1.00</td></tr>
+        <tr><td>SAR S2</td><td>graded</td><td>action</td><td>0.37</td><td>0.23</td><td>1.77</td><td>0.14</td><td>0.58</td><td>--</td><td>0.54</td></tr>
+        <tr><td>SAR S3</td><td>graded</td><td>action</td><td>0.38</td><td>0.14</td><td>1.86</td><td>0.13</td><td>0.52</td><td>--</td><td>0.58</td></tr>
+        <tr><td>MultiWOZ</td><td>binary</td><td>action*</td><td>0.47</td><td>1.00</td><td>1.00</td><td>0.44</td><td>0.29</td><td>0.22</td><td>0.73</td></tr>
+        <tr><td>Map Task</td><td>graded</td><td>outcome</td><td>0.27</td><td>0.48</td><td>1.62</td><td>0.04</td><td>0.60</td><td>--</td><td>0.09</td></tr>
+        <tr><td>MiniGrid I1</td><td>fraction</td><td>behaviour</td><td>0.43</td><td>0.00</td><td>8.83</td><td>0.30</td><td>0.49</td><td>--</td><td>0.23</td></tr>
+        <tr><td>Crafter</td><td>prereq. fraction</td><td>outcome</td><td>0.35</td><td>0.92</td><td>1.09</td><td>0.44</td><td>0.37</td><td>--</td><td>0.13</td></tr>
+        <tr><td>MetaWorld</td><td>milestone</td><td>outcome</td><td>0.16</td><td>0.03</td><td>2.25</td><td>0.20</td><td>0.29</td><td>0.69</td><td>0.99</td></tr>
+        <tr><td>BOIR S3</td><td>posterior</td><td>inferred</td><td>0.96</td><td>0.33</td><td>2.93</td><td>0.90</td><td>0.00</td><td>0.40</td><td>1.00</td></tr>
       </tbody>
     </table>
-    <p class="table-caption">I1 is stalling while requirements remain open, where alarms are wanted. I2 is repetition scheduled late in the episode (MiniGrid) or after simulator success (MetaWorld), where lower alarm rates mean stronger suppression. No alarm fell on a labelled exchange whose targeted requirement had reached the completion threshold. SI event and SI clean are mean friction inside injected loops and in nominal execution.</p>
-    <p class="viz-title">Simpler detectors on the same trajectories</p>
-<table class="results">
-<thead><tr><th>Condition</th><th>Measure</th><th>AST</th><th>Recurrence only</th><th>No-gain counter, gated on global completion</th></tr></thead>
-<tbody>
-<tr><td>MiniGrid I1</td><td>ROC-AUC</td><td>0.882</td><td>0.946</td><td>0.799</td></tr>
-<tr><td>Crafter injected</td><td>ROC-AUC</td><td>0.767</td><td>0.702</td><td>0.610</td></tr>
-<tr><td>MetaWorld I1</td><td>ROC-AUC</td><td>0.983</td><td>0.969</td><td>0.977</td></tr>
-<tr><td>MiniGrid I2</td><td>Alarm rate on labelled exchanges</td><td>0.467</td><td>0.996</td><td>0.858</td></tr>
-<tr><td>MetaWorld I2</td><td>Alarm rate on labelled exchanges</td><td>0.036</td><td>1.000</td><td>0.050</td></tr>
-</tbody>
-</table>
-<p class="table-caption">No detector was best in every condition. Recurrence alone ranks MiniGrid stalls best but alarms on 75% of nominal exchanges and on nearly every late-stage exchange. The gated no-gain counter matches AST in MetaWorld, where injected loops yield no gain, and falls behind in Crafter, where gains arrive as discrete milestones. In I2 a lower alarm rate means stronger suppression. The full comparison, with ungated and locally gated counters, is in Appendix E.1 of the paper.</p>
-<p class="viz-title">Closed-loop PPO with friction-triggered early stopping (condition B)</p>
-    <table class="results">
-      <thead><tr><th>Policy variant</th><th>Categories resolved</th><th>Total knowledge</th><th>Full-resolution rate</th><th>Mean friction</th><th>Stall burden (%)</th></tr></thead>
-      <tbody>
-        <tr><td>Baseline</td><td>2.37 [1.67, 3.10]</td><td>0.348 [0.275, 0.426]</td><td>0.07 [0.00, 0.17]</td><td>0.119 [0.101, 0.132]</td><td>26.53 [21.34, 31.98]</td></tr>
-        <tr><td>Coupled-Blind</td><td>3.53 [2.67, 4.37]</td><td>0.515 [0.431, 0.596]</td><td>0.20 [0.10, 0.30]</td><td>0.065 [0.048, 0.084]</td><td>12.90 [8.86, 17.43]</td></tr>
-        <tr><td>AST-Obs</td><td>1.73 [0.73, 3.03]</td><td>0.266 [0.151, 0.398]</td><td>0.10 [0.00, 0.27]</td><td>0.367 [0.279, 0.442]</td><td>37.47 [27.58, 45.78]</td></tr>
-        <tr class="ours"><td>Full-AST</td><td>6.93 [6.23, 7.60]</td><td>0.772 [0.698, 0.844]</td><td>0.83 [0.73, 0.93]</td><td>0.005 [0.002, 0.009]</td><td>0.00 [0.00, 0.00]</td></tr>
-        <tr class="ours"><td>AST-Pen</td><td>7.07 [6.33, 7.77]</td><td>0.787 [0.709, 0.861]</td><td>0.87 [0.77, 0.97]</td><td>0.004 [0.002, 0.007]</td><td>0.00 [0.00, 0.00]</td></tr>
-      </tbody>
-    </table>
-    <p class="table-caption">Means and 95% bootstrap confidence intervals over 10 random seeds, each averaged over the three SAR corpora. Under budget termination (condition A) all variants resolve 7.67 to 8.00 categories. Evaluated under a stopping rule that does not use friction (three consecutive exchanges without gain), every one of the 300 policies kept its completion outcome. The full tables are in the paper.</p>
-  </div>
-</section>
+    <p class="table-caption"><b>Table 1. Acquisition structure in the released trajectories.</b> Gain tolerance 10<sup>&minus;9</sup> and completion threshold 0.80. Granularity and attribution are properties of each binding. *Outcome-derived fallback when the system question names no slot. A dash marks an empty denominator. MultiWOZ slots resolve in a single update, MiniGrid sectors need 8.8 increments on average, and 69% of the exchanges in completed MetaWorld episodes come after completion.</p>
 
-<section class="section hero is-light">
-  <div class="container is-max-desktop">
-    <h2 class="title is-3">Figures</h2>
-    <div class="gallery">
-      <figure><img src="static/images/fig3_sar.png" alt="Paper figure 3: AST telemetry across SAR inquiry regimes"><figcaption><b>Fig. 3.</b> AST telemetry across controlled SAR inquiry regimes (child corpus, expert scores). S1 advances to full resolution with negligible friction, whereas S2 and S3 stall before completion with friction excursions close to 1.</figcaption></figure>
-      <figure><img src="static/images/fig4_metaworld.png" alt="Paper figure 4: AST telemetry on MetaWorld pick-and-place"><figcaption><b>Fig. 4.</b> MetaWorld pick-and-place (seed 0). A uniform-random policy resolves none of the milestones and friction saturates near 1. The scripted controller resolves the four milestones in sequence.</figcaption></figure>
-      <figure><img src="static/images/fig5_rl.png" alt="Paper figure 5: closed-loop PPO episodes"><figcaption><b>Fig. 5.</b> Closed-loop PPO under friction-triggered early stopping (condition B, child corpus, seed 0). The Baseline policy ends at the third exchange with no category resolved. Full-AST resolves all eight categories in eight exchanges.</figcaption></figure>
-      <figure><img src="static/images/supp_minigrid.png" alt="Appendix figure: MiniGrid seed 0"><figcaption><b>MiniGrid, seed 0.</b> I1 loops during exploration, exchanges 8 to 19 and 40 to 49. I2 loops scheduled late in the episode, exchanges 55 to 66.</figcaption></figure>
-      <figure><img src="static/images/supp_metaworld.png" alt="Appendix figure: MetaWorld seed 0"><figcaption><b>MetaWorld, seed 0.</b> Pre-grasp orbiting during exchanges 2 to 15 raises friction above threshold on all 14 exchanges. Goal holding after simulator success raises none.</figcaption></figure>
-      <figure><img src="static/images/supp_annomi.png" alt="Appendix figure: AnnoMI sessions"><figcaption><b>AnnoMI.</b> Session 16 has the lowest mean friction (0.075) and session 93 the highest (0.442, stall burden 58%). Both received high clinical-quality ratings.</figcaption></figure>
-    </div>
+    <p class="viz-title">The structure depends on the semantic interpretation</p>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_semantic.png" alt="Fig. 4: the same SAR dialogues under expert scores and under a language-model ensemble">
+      <figcaption><b>Fig. 4. The same dialogues under two semantic interpretations.</b> SAR child corpus, the dialogues of Fig. 3a, with identical evidence, questioned categories (circles), requirement order and exchange axis. <b>a,d,</b> Attained resolution under expert scores. <b>b,e,</b> Attained resolution under the language-model ensemble. <b>c,f,</b> Mean attained resolution &upsilon;&#772;(<i>t</i>) (upper) and the share of categories at or above the completion threshold of 0.80 (lower), under expert scores (black, solid) and the ensemble (blue, dashed). Across the three corpora, co-advancement rises from about 0.1 to above 0.4 and final completion under systematic inquiry falls from 1.00 to 0.58, while the evidence, the state update and the measurements stay fixed.</figcaption>
+    </figure>
+
+    <p class="viz-title">Different measurements from the same acquisition states</p>
+    <figure class="figure-block">
+      <img class="zoom" src="static/images/fig_measurement.png" alt="Fig. 5: progress and friction readouts of the same acquisition states">
+      <figcaption><b>Fig. 5. Different measurements of the same acquisition states.</b> <b>a,</b> Progress readouts, as conditional accuracy in ranking requirements that satisfy the future evaluation event, with expected credit for tied maxima. Events differ between substrates as labelled, Crafter and MetaWorld are the clean conditions, and accuracies are not comparable across rows. <b>b,</b> Friction readouts ranking injected loops before completion (ROC-AUC). <b>c,</b> Alarm rate of the same readouts on labelled loops scheduled late in MiniGrid (I2) or after simulator success in MetaWorld (I2), where lower values mean stronger suppression. Blue labels and markers mark friction readouts that discount resolved requirements, and ochre labels and markers mark those that do not. Nearest-vector SI keeps the gain gate and outstanding-resolution weighting of SI<sup>&perp;</sup> and differs only in its recurrence geometry.</figcaption>
+    </figure>
+    <p class="mt-4">Readouts differ in their sensitivity to resolution granularity, attribution and completion. With expected credit for tied maxima, PE<sup>B</sup> is clearly above the uniform baseline in MultiWOZ, MiniGrid, Crafter and MetaWorld, 0.018 above it in Map Task and at it for Crafter with injected loops. The first-maximum tie rule of the v2.0 evaluation is reported beside these values in the paper's appendix and in release v2.1. Friction readouts that discount resolved requirements suppress alarms after simulator success in MetaWorld, while the others alarm on every labelled exchange. In a closed-loop SAR study, policies trained with a friction penalty under friction-triggered early stopping completed the mission in 83&ndash;87% of episodes, against at most 20% without the penalty, and kept that completion under a stopping rule that does not use friction.</p>
   </div>
 </section>
 
@@ -193,11 +175,11 @@
       <h2 class="title">BibTeX</h2>
       <button class="copy-bibtex-btn" title="Copy BibTeX to clipboard"><i class="fas fa-copy"></i> <span class="copy-text">Copy</span></button>
     </div>
-    <pre id="bibtex-code"><code>@article{panagopoulos2026modelfree,
-  title   = {Model-Free Runtime Measurement of Task-Relevant Information},
-  author  = {Panagopoulos, Dimitris and Perrusqu{\'i}a, Adolfo and Xing, Yang and Guo, Weisi},
-  journal = {arXiv preprint arXiv:2611.14111},
-  year    = {2026}
+    <pre id="bibtex-code"><code>@misc{panagopoulos2026taskreferenced,
+  title  = {Task-Referenced Representation and Measurement of Information Acquisition},
+  author = {Panagopoulos, Dimitris and Perrusqu{\'i}a, Adolfo and Xing, Yang and Guo, Weisi},
+  note   = {Revised version of arXiv:2611.14111},
+  year   = {2026}
 }</code></pre>
   </div>
 </section>
